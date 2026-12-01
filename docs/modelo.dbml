@@ -1,0 +1,60 @@
+Table usuario {
+  id bigint [pk, increment]
+  nome varchar(100) [not null]
+  email varchar(150) [not null, unique]
+  senha varchar(255) [not null]
+  perfil perfil_usuario [not null]
+}
+
+Table cliente {
+  id bigint [pk, increment]
+  nome varchar(100) [not null]
+  telefone varchar(20)
+  email varchar(150)
+}
+
+Table profissional {
+  id bigint [pk, increment]
+  nome varchar(100) [not null]
+  usuario_id bigint [unique, ref: - usuario.id]
+}
+
+Table servico {
+  id bigint [pk, increment]
+  nome varchar(100) [not null]
+  duracao_minutos int [not null]
+  preco decimal(10,2) [not null]
+}
+
+Table profissional_servico {
+  profissional_id bigint [ref: > profissional.id]
+  servico_id bigint [ref: > servico.id]
+
+  indexes {
+    (profissional_id, servico_id) [pk]
+  }
+}
+
+Table agendamento {
+  id bigint [pk, increment]
+  cliente_id bigint [not null, ref: > cliente.id]
+  profissional_id bigint [not null, ref: > profissional.id]
+  servico_id bigint [not null, ref: > servico.id]
+  data_hora_inicio timestamp [not null]
+  data_hora_fim timestamp [not null]
+  status status_agendamento [not null]
+  valor decimal(10,2) [not null]
+}
+
+Enum perfil_usuario {
+  ADMIN
+  PROFISSIONAL
+  CLIENTE
+}
+
+Enum status_agendamento {
+  AGENDADO
+  CONCLUIDO
+  CANCELADO
+  FALTA
+}
