@@ -4,6 +4,7 @@ Table usuario {
   email varchar(150) [not null, unique]
   senha varchar(255) [not null]
   perfil perfil_usuario [not null]
+  criado_em timestamp [not null, default: `now()`]
 }
 
 Table cliente {
@@ -11,12 +12,16 @@ Table cliente {
   nome varchar(100) [not null]
   telefone varchar(20)
   email varchar(150)
+  ativo boolean [not null, default: true]
+  criado_em timestamp [not null, default: `now()`]
 }
 
 Table profissional {
   id bigint [pk, increment]
   nome varchar(100) [not null]
   usuario_id bigint [unique, ref: - usuario.id]
+  ativo boolean [not null, default: true]
+  criado_em timestamp [not null, default: `now()`]
 }
 
 Table servico {
@@ -24,6 +29,8 @@ Table servico {
   nome varchar(100) [not null]
   duracao_minutos int [not null]
   preco decimal(10,2) [not null]
+  ativo boolean [not null, default: true]
+  criado_em timestamp [not null, default: `now()`]
 }
 
 Table profissional_servico {
@@ -44,12 +51,12 @@ Table agendamento {
   data_hora_fim timestamp [not null]
   status status_agendamento [not null]
   valor decimal(10,2) [not null]
+  criado_em timestamp [not null, default: `now()`]
 }
 
 Enum perfil_usuario {
   ADMIN
   PROFISSIONAL
-  CLIENTE
 }
 
 Enum status_agendamento {
